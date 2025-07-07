@@ -7,7 +7,7 @@ export type InternalEventSchemaType = z.ZodObject<
     start_date: z.ZodString;
     end_date: z.ZodString;
     publish_date: z.ZodString;
-    map_id: z.ZodNumber;
+    map_id: z.ZodNullable<z.ZodNumber>;
     slug: z.ZodString;
   },
   "strip",
@@ -18,7 +18,7 @@ export type InternalEventSchemaType = z.ZodObject<
     start_date: string;
     end_date: string;
     publish_date: string;
-    map_id: number;
+    map_id: number | null;
     slug: string;
   },
   {
@@ -27,7 +27,7 @@ export type InternalEventSchemaType = z.ZodObject<
     start_date: string;
     end_date: string;
     publish_date: string;
-    map_id: number;
+    map_id: number | null;
     slug: string;
   }
 >;
@@ -421,7 +421,7 @@ export type EventSchemaType = z.ZodObject<
         start_date: z.ZodString;
         end_date: z.ZodString;
         publish_date: z.ZodString;
-        map_id: z.ZodNumber;
+        map_id: z.ZodNullable<z.ZodNumber>;
         slug: z.ZodString;
       },
       "strip",
@@ -432,7 +432,7 @@ export type EventSchemaType = z.ZodObject<
         start_date: string;
         end_date: string;
         publish_date: string;
-        map_id: number;
+        map_id: number | null;
         slug: string;
       },
       {
@@ -441,7 +441,7 @@ export type EventSchemaType = z.ZodObject<
         start_date: string;
         end_date: string;
         publish_date: string;
-        map_id: number;
+        map_id: number | null;
         slug: string;
       }
     >;
@@ -745,7 +745,7 @@ export type EventSchemaType = z.ZodObject<
       start_date: string;
       end_date: string;
       publish_date: string;
-      map_id: number;
+      map_id: number | null;
       slug: string;
     };
     competitors: {
@@ -811,7 +811,7 @@ export type EventSchemaType = z.ZodObject<
       start_date: string;
       end_date: string;
       publish_date: string;
-      map_id: number;
+      map_id: number | null;
       slug: string;
     };
     competitors: {

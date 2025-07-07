@@ -1,12 +1,12 @@
 import { z } from "zod";
 import type {
-  InternalEventSchemaType,
   CompetitorSchemaType,
-  SettingsSchemaType,
-  PointSchemaType,
   CoordinatesSchemaType,
-  MapSchemaType,
   EventSchemaType,
+  InternalEventSchemaType,
+  MapSchemaType,
+  PointSchemaType,
+  SettingsSchemaType,
 } from "./loggator-event.model.ts";
 
 /**
@@ -18,7 +18,7 @@ export const internalEventSchema: InternalEventSchemaType = z.object({
   start_date: z.string().datetime(),
   end_date: z.string().datetime(),
   publish_date: z.string().datetime(),
-  map_id: z.number(),
+  map_id: z.number().nullable(),
   slug: z.string(),
 });
 

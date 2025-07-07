@@ -1,6 +1,6 @@
 {
   "name": "@orienteering-js/gps",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "exports": {
     "./loggator": "./src/loggator/mod.ts",
     "./gpsseuranta": "./src/gpsseuranta/mod.ts"
