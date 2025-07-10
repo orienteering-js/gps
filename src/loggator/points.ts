@@ -4,6 +4,8 @@ type RunnerTrack = {
   lats: number[];
   lons: number[];
   times: number[];
+  elevations: number[];
+  speeds: number[];
 };
 
 /**
@@ -16,15 +18,17 @@ export function getTracksMapFromLoggatorData(
   points: Points
 ): Record<string, RunnerTrack> {
   const tracksMap: Record<string, RunnerTrack> = {};
-  let trackIndex = 0;
+  const pointsStr = points.data.split(";");
+  const pointsStrLength = pointsStr.length;
 
-  points.data.split(";").forEach((point) => {
+  for (let i = 0; i < pointsStrLength; i++) {
+    const point = pointsStr[i];
     const [deviceId, ...rest] = point.split(",");
 
     if (deviceId === undefined || rest.length !== 5)
       throw new Error("Wrong format for loggator points");
 
-    const [lat, lon, _, time] = rest.map((str) => {
+    const [lat, lon, elevation, time, speed] = rest.map((str) => {
       const num = parseFloat(str);
       if (isNaN(num)) throw new Error("Wrong format for loggator points");
       return num;
@@ -35,15 +39,17 @@ export function getTracksMapFromLoggatorData(
         times: [],
         lats: [],
         lons: [],
+        elevations: [],
+        speeds: [],
       };
-
-      trackIndex++;
     }
 
     tracksMap[deviceId].lats.push(lat);
     tracksMap[deviceId].times.push(time);
     tracksMap[deviceId].lons.push(lon);
-  });
+    tracksMap[deviceId].elevations.push(elevation);
+    tracksMap[deviceId].speeds.push(speed);
+  }
 
   return tracksMap;
 }
