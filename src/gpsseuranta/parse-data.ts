@@ -2,6 +2,9 @@ import type { Route } from "@models/route.ts";
 
 type Point = [number, number, number];
 
+// GPSSeuranta file times are seconds since 2006-01-01 00:00:00 UTC.
+const GPSSEURANTA_EPOCH_S = 1136073600;
+
 /**
  * Parse gps data of an orienteering live event from GPSSeuranta
  *
@@ -20,9 +23,9 @@ export function parseData(data: string): Record<string, Route> {
     const [id, time, lat, lon] = gpsSeurantaRawData[i];
 
     if (pointsMap[id] === undefined) {
-      pointsMap[id] = [[+lon, +lat, +time + 1136070000]];
+      pointsMap[id] = [[+lon, +lat, +time + GPSSEURANTA_EPOCH_S]];
     } else {
-      pointsMap[id].push([+lon, +lat, +time + 1136070000]);
+      pointsMap[id].push([+lon, +lat, +time + GPSSEURANTA_EPOCH_S]);
     }
   }
 
